@@ -321,6 +321,139 @@ body.popup {
   padding: 10px 12px 4px;
 }
 
+/*
+ * 顶栏：一个合并按钮 + 日志入口 + ⋯。
+ *
+ * 合并按钮吃掉剩下的宽度 —— 它是这一屏唯一每天都按的东西，
+ * 右边两个是「偶尔用」的，做成固定宽度的小方块，不跟它抢位置。
+ */
+.top-actions {
+  align-items: stretch;
+  gap: 6px;
+}
+
+/*
+ * `flex: 1` 必须写在 `button.danger-solid { flex: none }` 之后才生效
+ * （同特异性看源码顺序），所以这条不能往上挪。
+ */
+button.run-btn {
+  flex: 1;
+  min-width: 0;
+  /* 三种状态的标签长度差得多（开始录制 / 停止并保存 / 中止执行），
+     换个字就跳一下宽度会让人以为按错了 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button.log-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+}
+
+.log-badge {
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+button.top-menu {
+  flex: none;
+  min-width: 32px;
+  padding: 7px 0;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text-2);
+}
+
+/*
+ * 日志浮窗：挂在日志按钮下面。
+ *
+ * 用绝对定位而不是 fixed：它属于这个按钮，页面滚走时它跟着一起走才对。
+ * 顶部这一条要压在任务列表之上，否则浮窗会被下面的行盖住。
+ */
+.log-wrap {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+
+.log-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 322px;
+  max-width: calc(100vw - 24px);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg-2);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.log-pop-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 6px;
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 0.5px;
+}
+
+.log-pop .logs {
+  /* 浮窗里的日志比原来贴在页面底部时要矮一点：它是盖在内容上的，太高压住太多 */
+  max-height: 220px;
+  border-top: 1px solid var(--line);
+}
+
+/*
+ * 贴按钮弹出的菜单（⋯）。
+ *
+ * fixed 定位由 dom.ts 按按钮的实际位置算，这里只管长相。
+ */
+.pop-menu {
+  position: fixed;
+  z-index: 90;
+  min-width: 142px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg-2);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.pop-item {
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.pop-item:hover {
+  background: #174034;
+}
+
+.pop-item.danger {
+  color: #f7c1c1;
+}
+
 button {
   font-family: inherit;
   font-size: 12px;
